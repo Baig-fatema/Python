@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>  <!-- dynamically rendering data from view to py-->
+</head>
+<style>
+    body{
+        background-color: aquamarine;
+    }
+    h1{
+        text-align: center;
+        color: navy;
+        text-transform: uppercase;
+    }
+</style>
+<body>
+    <h1>{{title}}</h1>
+    <p><center>{{name}}</center></p>
+    <div>
+        <h2><center>Courses</center></h2>
+        <!-- list using for loop -->
+         <ul>
+         {% for c in courses %}
+            <li>{{forloop.counter}} {{c}}</li>
+         {% endfor %}
+        </ul>
+    </div>
+    <div>
+        <h2><center>Student details</center></h2>  <!--dict data using for loop-->
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>phone</th>
+            </tr>
+            {% for d in student_details %}
+            <tr>
+                <td>{{d.name}}</td>
+                <td>{{d.phone}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div>
+        {% if numbers|length > 0 %}
+        <h2><center>Numbers: </center></h2>
+        {% for n in numbers %}
+        <!-- using if greater than 20 -->
+         {% if n > 20 %}  
+         <div>{{n}}</div>
+         {% endif %}
+         
+        {% endfor %}
+        {% else %}
+           <p>No data found</p>
+        {% endif %}   
+    </div>
+</body>
+</html>

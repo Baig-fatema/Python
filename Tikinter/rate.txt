@@ -1,0 +1,2 @@
+Customer rate: 2
+Customer rate: 10

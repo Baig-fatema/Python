@@ -1,0 +1,21 @@
+print("list slicing in python")
+my_list=[0,1,2,3,4,5,6,7,8,9]
+print(my_list)
+print(my_list[5])
+print(my_list[-1])
+print(my_list[-10])
+print(my_list[-3])
+print(my_list[0:5])
+print(my_list[-10:-2])
+print(my_list[:-1])
+print(my_list[-1:])
+print(my_list[-1:-10:-1])  #tep -1
+print(my_list[2:9:2])
+print(my_list[9:-10:-1])
+print("string slicing")
+name="my name is fatema"
+print(name)
+print(name[0:10])
+print(name[-1:-10:-1])
+print(name[len(name)-1:0:-1])
+print(name[9:-2])

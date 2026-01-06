@@ -1,0 +1,17 @@
+marks=[]
+m=int(input("enter marks: "))
+marks.append(m)
+m=int(input("enter marks: "))
+marks.append(m)
+m=int(input("enter marks: "))
+marks.append(m)
+m=int(input("enter marks: "))
+marks.append(m)
+m=int(input("enter marks: "))
+marks.append(m)
+m=int(input("enter marks: "))
+marks.append(m)
+marks.sort()
+print(marks)
+
+print(marks.count(1))

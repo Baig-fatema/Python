@@ -1,0 +1,18 @@
+print("Mathematical operations on tha Array")
+import numpy as np
+a=np.array([10,20,30,40,50])
+b=np.array([1,2,3,4,5])
+print("Add: ",a+b)
+print(np.add(a,b))
+print("sub: ",a-b)
+print(np.subtract(a,b))
+print("div: ",a/b)
+print(np.divide(a,b))
+print("mul: ",a*b)
+print(np.multiply(a,b))
+
+print("Pow: ",np.power(a,3))
+num=np.array([16,9,4,1])
+print(num)
+print("square",np.square(num))
+print("Square Root: ",np.sqrt(num))

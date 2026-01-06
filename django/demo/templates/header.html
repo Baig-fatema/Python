@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static 'headfootstyle.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="active">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'service' %}">Services</a>  <!-- url tag -->
+            <a href="/contactus">Contact</a>
+            <a href="/userform">Form</a>
+        </nav>
+    </header>
+    
+    
+    
+
+</body>
+</html>

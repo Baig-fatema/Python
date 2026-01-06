@@ -1,0 +1,88 @@
+ #    saving inside the database
+        con=sqlite3.Connection("tododatabase.db")
+        cur=con.cursor()
+        table_create='''
+            CREATE TABLE IF NOT EXISTS TODO
+            (Title TEXT,Days TEXT,Progress INT)
+            '''   
+        con.execute(table_create)
+            # insert
+        data_insert='''
+                insert into TODO(Title,Days,Progress)
+                values(?,?,?)
+        '''
+        data_insert_tuple=(title,days,prog)
+        cur.execute(data_insert,data_insert_tuple)
+        con.commit()
+        con.close()
+
+
+
+# con=sqlite3.Connection("tododatabase.db")
+# cur=con.cursor() 
+# sel_query='''select * from TODO where Title=?'''
+# tup=(add_title_entry.get())
+# row=cur.execute(sel_query,tup)
+# if(row):
+#     print("Added")        
+
+
+
+
+
+
+
+
+
+
+
+def addTask():
+    if(add_title_entry.get()!="" and add_date_entry.get()!=""):
+        title=add_title_entry.get()
+        days=add_date_entry.get()
+        prog=int(add_pro_spin.get())
+        fields=["Title","Days","Progress"]
+        with open('tododatabase.csv',"a") as file:
+                csv_write=csv.DictWriter(file,delimiter=',',fieldnames=fields)
+                # csv_write.writeheader()
+                row=[{"Title":title,"Days":days,"Progress":prog}]
+                # print(row)
+                csv_write.writerows(row)
+        with open('tododatabase.csv') as file:
+            lines=file.readlines()
+            print(list(lines))
+            lasttit=lines[len(list(lines))-2]
+            # print(lasttit.split(",")[0])
+            tit=lasttit.split(",")[0]
+            if(tit==title):
+                lab=tk.Label(add,text="Task Added Successfully!",font=("arial",10,"bold"),width=40,height=2,bg="lightgrey",fg="Green",border=2,borderwidth=2,relief="solid")
+                lab.grid(row=10,column=2)
+            else:
+                lab=tk.Label(add,text="Add Task Failed!",font=("arial",10,"bold"),width=40,height=2,bg="lightgrey",fg="red",border=2,borderwidth=2,relief="solid")
+                lab.grid(row=10,column=2)
+    else:
+        messagebox.showerror("Error!","please enter title and date")
+        lab=tk.Label(add,text="Add Tass Failed!",font=("arial",10,"bold"),width=40,height=2,bg="lightgrey",fg="red",border=2,borderwidth=2,relief="solid")
+        lab.grid(row=10,column=2) 
+        
+
+
+def edit():
+  if(edit_title_entry.get()!="" and edit_date_entry.get()!=""):
+        title=edit_title_entry.get()
+        days=edit_date_entry.get()
+        prog=int(edit_pro_spin.get())
+        fields=["Title","Days","Progress"]
+        with open('tododatabase.csv','a+') as file:
+            lines=file.readlines
+            for l in lines:
+                pass
+            if(""==title):
+                pass
+            else:
+                lab=tk.Label(add,text="Add Task Failed!",font=("arial",10,"bold"),width=40,height=2,bg="lightgrey",fg="red",border=2,borderwidth=2,relief="solid")
+                lab.grid(row=10,column=2)
+    else:
+        messagebox.showerror("Error!","please enter title and date")
+        lab=tk.Label(add,text="Add Tass Failed!",font=("arial",10,"bold"),width=40,height=2,bg="lightgrey",fg="red",border=2,borderwidth=2,relief="solid")
+        lab.grid(row=10,column=2)
